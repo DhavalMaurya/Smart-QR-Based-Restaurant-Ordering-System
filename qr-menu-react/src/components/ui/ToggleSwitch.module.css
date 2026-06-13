@@ -1,0 +1,50 @@
+/*
+  Optimized CSS Module for ToggleSwitch.
+  This uses the standard implementation:
+  - .toggleCheckbox is an invisible <input>
+  - .toggleLabel is the visible "track"
+  - .toggleLabel::after is the visible "knob"
+*/
+@import "../../index.css" reference;
+
+.toggleWrapper {
+  @apply relative inline-block w-10 align-middle select-none;
+}
+
+.toggleCheckbox {
+  /* The invisible checkbox */
+  @apply absolute opacity-0 w-0 h-0;
+}
+
+.toggleLabel {
+  /* The track */
+  @apply block overflow-hidden h-6 w-10 rounded-full bg-gray-300 cursor-pointer;
+  @apply transition-all;
+}
+
+/* The knob */
+.toggleLabel::after {
+  content: '';
+  @apply absolute block w-6 h-6 rounded-full bg-white;
+  @apply shadow-md;
+  @apply top-0 left-0;
+  @apply transition-all duration-200 ease-in-out;
+}
+
+/* --- Checked States --- */
+
+/* Style the track when checked */
+.toggleCheckbox:checked + .toggleLabel {
+  @apply bg-[var(--color-primary)];
+}
+
+/* Move the knob when checked */
+.toggleCheckbox:checked + .toggleLabel::after {
+  /* We move the knob by 1rem (16px).
+    Track width = w-10 (2.5rem / 40px)
+    Knob width  = w-6 (1.5rem / 24px)
+    Translation = 2.5rem - 1.5rem = 1rem (16px)
+    In Tailwind, 1rem = `translate-x-4`
+  */
+  @apply transform translate-x-4;
+}

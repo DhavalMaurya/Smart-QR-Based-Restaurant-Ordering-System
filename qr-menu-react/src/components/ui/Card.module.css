@@ -1,0 +1,7 @@
+/* Tell this file to read your @theme variables */
+@import "../../index.css" reference;
+
+.card {
+  @apply bg-surface-light rounded-3xl shadow-[0_10px_30px_rgba(0,0,0,0.08)] 
+         p-8 border border-border-light transition-all duration-300 ease-out;
+}

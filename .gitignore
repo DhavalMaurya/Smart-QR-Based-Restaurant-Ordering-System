@@ -1,0 +1,30 @@
+# Ignore everything in the root directory by default
+/*
+
+# Do not ignore the frontend and backend directories
+!/qr-menu-react/
+!/qr-menu-backend/
+
+# Do not ignore this .gitignore file
+!.gitignore
+
+# Standard node/react ignores
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+.DS_Store
+
+# Standard spring boot / java ignores
+target/
+*.jar
+*.war
+.idea/
+.mvn/
+*.class
+application.properties
+
+
+.vscode

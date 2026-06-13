@@ -1,0 +1,18 @@
+/* Tell this file to read your @theme variables */
+@import "../../index.css" reference;
+
+.pricingCardPopular {
+  @apply border-4 border-primary relative z-10 scale-[1.03]
+         shadow-[0_15px_40px_rgba(255,140,66,0.25)];
+}
+
+.pricingCardPopular:hover {
+  @apply scale-[1.06] -translate-y-1;
+}
+
+.pricingTag {
+  @apply bg-primary text-white text-sm font-bold
+         px-4 py-1 rounded-full absolute top-0 left-1/2
+         -translate-x-1/2 -translate-y-1/2 rotate-[5deg]
+         shadow-[0_4px_8px_rgba(255,140,66,0.5)];
+}

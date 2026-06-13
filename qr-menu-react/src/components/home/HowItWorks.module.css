@@ -1,0 +1,25 @@
+/* Tell this file to read your @theme variables */
+@import "../../index.css" reference;
+
+.timelineContainer {
+  @apply flex overflow-x-auto snap-x snap-mandatory cursor-grab pb-8;
+  -webkit-overflow-scrolling: touch; /* For smooth scrolling on iOS */
+}
+
+/* Custom scrollbar styles */
+.timelineContainer::-webkit-scrollbar {
+  @apply h-3;
+}
+.timelineContainer::-webkit-scrollbar-track {
+  @apply bg-border-light rounded-lg;
+}
+.timelineContainer::-webkit-scrollbar-thumb {
+  @apply bg-primary rounded-lg border-4 border-solid border-border-light;
+}
+.timelineContainer::-webkit-scrollbar-thumb:hover {
+  @apply bg-[#FF9B5F];
+}
+
+.timelineContainer.active {
+  @apply cursor-grabbing;
+}

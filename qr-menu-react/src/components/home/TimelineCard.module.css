@@ -1,0 +1,28 @@
+/* Tell this file to read your @theme variables */
+@import "../../index.css" reference;
+
+.timelineCard {
+  @apply flex-none w-4/5 mr-8 snap-center relative p-8 
+         bg-surface-light rounded-3xl shadow-[0_10px_30px_rgba(0,0,0,0.08)]
+         border border-border-light transition-all duration-300 ease-out 
+         text-center;
+
+  /* Responsive widths */
+  @apply md:w-[45%] lg:w-[23%] lg:mr-6;
+}
+
+.lastCard {
+  @apply mr-0;
+}
+
+.timelineCard::before {
+  content: attr(data-step-number);
+  @apply absolute -top-6 left-1/2 -translate-x-1/2 -rotate-[5deg]
+         bg-primary text-white font-cursive text-2xl 
+         px-4 py-1 rounded-full 
+         shadow-[0_4px_10px_rgba(255,140,66,0.3)] z-10;
+}
+
+.timelineCard:hover {
+  @apply -translate-y-2 rotate-1 shadow-[0_15px_40px_rgba(0,0,0,0.15)];
+}

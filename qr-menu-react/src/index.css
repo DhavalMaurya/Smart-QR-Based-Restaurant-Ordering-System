@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import 'react-toastify/dist/ReactToastify.css';
+
+@theme inline {
+  /* -- Colors -- */
+  --color-primary: #ff8c42;
+  --color-secondary: #a8e6cf;
+  --color-accent: #ffd93d;
+  --color-background-light: #fff7eb;
+  --color-surface-light: #ffffff;
+  --color-text-light: #4a4a4a;
+  --color-subtext-light: #7f8c8d;
+  --color-border-light: #f0ead6;
+  --color-playful-blue: #70a0ff;
+  --color-playful-pink: #f8b4d4;
+  --color-playful-green: #9cefbc;
+
+  /* -- Fonts -- */
+  --font-sans: 'Fredoka', sans-serif;
+  --font-cursive: 'Kalam', cursive;
+  --font-display: 'Epilogue', sans-serif;
+
+  /* -- Customer Menu Theme Variables -- */
+  --color-theme-primary: var(--theme-primary, #38e07b);
+  --color-theme-bg-light: var(--theme-bg-light, #f6f8f7);
+  --color-theme-bg-dark: var(--theme-bg-dark, #122017);
+  --color-theme-text-light: var(--theme-text-light, #122017);
+  --color-theme-text-dark: var(--theme-text-dark, #f6f8f7);
+  --color-theme-subtle-light: var(--theme-subtle-light, #e8f2ec);
+  --color-theme-subtle-dark: var(--theme-subtle-dark, #1a2e21);
+
+  /* -- Animations & Keyframes -- */
+  @keyframes bounce-in {
+    0% {
+      transform: scale(0.5);
+      opacity: 0;
+    }
+    70% {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+  @keyframes blob {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(30px, -50px) scale(1.1);
+    }
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+  }
+
+  --animation-bounce-in: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+  --animation-float: float 4s ease-in-out infinite;
+  --animation-blob: blob 7s infinite cubic-bezier(0.68, -0.55, 0.27, 1.55);
+
+  @keyframes slide-up {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+  }
+  --animation-slide-up: slide-up 0.3s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+
+  @keyframes bounce-slow {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-12px); }
+  }
+  --animation-bounce-slow: bounce-slow 2s ease-in-out infinite;
+}
+
+@layer components {
+  body {
+    @apply font-sans text-text-light bg-background-light overflow-x-hidden antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-cursive text-text-light;
+  }
+
+  .animate-blob {
+    animation: blob 7s infinite cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  }
+
+  .animate-bounce-slow {
+    animation: bounce-slow 2s ease-in-out infinite;
+  }
+}

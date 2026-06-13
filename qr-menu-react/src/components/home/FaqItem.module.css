@@ -1,0 +1,14 @@
+/* Tell this file to read your @theme variables */
+@import "../../index.css" reference;
+
+.faqItem {
+  @apply bg-surface-light rounded-3xl px-8 py-6
+         border border-border-light 
+         shadow-[0_4px_15px_rgba(0,0,0,0.05)]
+         transition-all duration-300 ease-in-out;
+}
+
+/* This style applies when the <details> element is open */
+.faqItem[open] {
+  @apply shadow-[0_8px_25px_rgba(0,0,0,0.1)] border-primary;
+}

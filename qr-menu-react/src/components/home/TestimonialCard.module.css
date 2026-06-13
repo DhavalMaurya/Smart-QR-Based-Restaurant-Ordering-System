@@ -1,0 +1,20 @@
+/* Tell this file to read your @theme variables */
+@import "../../index.css" reference;
+
+.testimonialCard {
+  @apply bg-surface-light rounded-3xl shadow-[0_8px_25px_rgba(0,0,0,0.06)] 
+         p-10 border border-border-light relative z-1 
+         transition-transform duration-300 ease-in-out;
+}
+
+.testimonialCard:hover {
+  @apply -translate-y-1 -rotate-1;
+}
+
+.testimonialCard::before {
+  /* This content property is raw CSS, as @apply can't handle it */
+  content: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="%23FFD93D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-quote-left"><path d="M11 6H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h5l-4 4V6z"></path><path d="M21 6h-5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h5l-4 4V6z"></path></svg>');
+
+  /* These properties use @apply */
+  @apply absolute top-4 left-4 opacity-30 scale-150 -z-1;
+}

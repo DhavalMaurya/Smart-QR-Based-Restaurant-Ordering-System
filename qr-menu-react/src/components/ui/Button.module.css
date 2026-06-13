@@ -1,0 +1,29 @@
+/* This tells the file to read your @theme 
+  variables from globals.css. This is critical!
+*/
+@import "../../index.css" reference;
+
+/* Base button styles */
+.btn {
+  @apply px-7 py-3 rounded-full font-semibold transition-all duration-300 ease-in-out;
+}
+
+/* Primary variant */
+.primary {
+  @apply bg-primary text-white border-2 border-primary
+         shadow-[0_6px_15px_rgba(255,140,66,0.4)];
+}
+.primary:hover {
+  @apply bg-[#FF9B5F] shadow-[0_8px_20px_rgba(255,140,66,0.5)] 
+         translate-y-[-3px] rotate-2;
+}
+
+/* Secondary variant */
+.secondary {
+  @apply bg-accent text-text-light border-2 border-accent
+         shadow-[0_6px_15px_rgba(255,217,61,0.4)];
+}
+.secondary:hover {
+  @apply bg-[#FFEB82] shadow-[0_8px_20px_rgba(255,217,61,0.5)] 
+         translate-y-[-3px] -rotate-2;
+}
